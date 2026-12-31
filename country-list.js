@@ -1,6 +1,6 @@
 class CountryList {
   constructor() {
-    this.data = require('./data.json')
+    this.data = require('./data.json').map(country => ({ ...country }))
     this.labelMap = {}
     this.valueMap = {}
 
@@ -50,10 +50,12 @@ class CountryList {
   }
 
   setEmpty(label) {
-    this.data.unshift({
-      value: '',
-      label: label,
-    })
+    if (this.data[0].value === '') {
+      delete this.labelMap[this.data[0].label]
+      this.data[0].label = label
+    } else {
+      this.data.unshift({ value: '', label })
+    }
     this.valueMap[''] = label
     this.labelMap[label] = ''
 
